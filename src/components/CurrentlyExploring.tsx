@@ -2,96 +2,78 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export function CurrentlyExploring() {
   const { t } = useLanguage();
 
   return (
     <section
-      id="journey"
-      aria-labelledby="journey-heading"
-      className="py-20 sm:py-28 border-t border-[rgba(255,255,255,0.08)] bg-[#07080C] relative overflow-hidden"
+      id="learning"
+      aria-labelledby="learning-heading"
+      className="py-20 sm:py-28 border-b border-[rgba(167,179,198,0.12)] bg-[#080D18]"
     >
-      {/* Static low-opacity radial glow (Journey: blue 12-18%) */}
-      <div
-        className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[360px] bg-[#3D5AFE]/15 blur-[140px] pointer-events-none rounded-full"
-        aria-hidden="true"
-      />
-
-      {/* Giant outlined background word */}
-      <div
-        className="absolute top-12 left-1/2 -translate-x-1/2 select-none pointer-events-none text-outline font-display font-black text-[clamp(6rem,18vw,18rem)] tracking-tighter opacity-[0.06] whitespace-nowrap z-0"
-        aria-hidden="true"
-      >
-        TRAJECTORY
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header with Big Type and Highlight */}
-        <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
-          <span className="font-mono text-xs tracking-widest uppercase text-[#FFB547]">
-            05 / LEARNING ROADMAP
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl space-y-2.5 mb-14">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#42D9C8]">
+            {t.learning.sectionLabel}
           </span>
-          <h2
-            id="journey-heading"
-            className="font-display text-[clamp(2.5rem,6.5vw,6rem)] font-extrabold tracking-tight leading-[0.95] text-[#F4F5F9]"
-          >
-            Career <span className="text-[#FFB547]">Trajectory</span>
-          </h2>
-          <p className="text-[#9097AD] text-sm sm:text-base font-sans">
-            {t.exploring.sectionSubtitle}
+          <div className="overflow-hidden">
+            <h2
+              id="learning-heading"
+              className="motion-heading-mask font-display font-bold tracking-[-0.025em] text-[#F5F7FC]"
+              style={{ fontSize: "clamp(1.85rem, 3.6vw, 3rem)" }}
+            >
+              {t.learning.sectionTitle}
+            </h2>
+          </div>
+          <p className="font-sans text-[#A7B3C6] text-sm sm:text-base">
+            {t.learning.sectionSubtitle}
           </p>
         </div>
 
-        {/* Roadmap Steps */}
-        <div className="relative">
-          {/* Subtle vertical track line */}
+        <div id="learning-timeline" className="relative">
+          {/* Static background rail */}
           <div
-            className="hidden md:block absolute left-6 top-6 bottom-6 w-[2px] bg-gradient-to-b from-[#3D5AFE] via-[#00E5FF] to-[#FFB547] opacity-35 pointer-events-none"
+            className="hidden md:block absolute left-6 top-6 bottom-6 w-[1px] bg-[rgba(167,179,198,0.16)] pointer-events-none"
             aria-hidden="true"
           />
 
-          <div className="space-y-6 sm:space-y-8 md:pl-16">
-            {t.exploring.steps.map((item, idx) => (
+          {/* Scroll-linked animated rail */}
+          <div
+            id="learning-rail"
+            className="hidden md:block absolute left-6 top-6 bottom-6 w-[2px] bg-gradient-to-b from-[#648BFF] via-[#42D9C8] to-[#42D9C8] origin-top pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="motion-stagger-group space-y-6 md:pl-16">
+            {t.learning.items.map((item) => (
               <div
                 key={item.step}
-                className="relative flex flex-col md:flex-row items-start gap-4 sm:gap-6 p-6 sm:p-8 rounded-2xl bg-[#11131C] border border-[rgba(255,255,255,0.08)] hover:border-[#FFB547]/50 shadow-xl transition-all group"
+                className="timeline-step-card motion-stagger-item relative flex flex-col md:flex-row items-start gap-5 p-6 rounded-xl bg-[#111B2D]/60 border border-[rgba(167,179,198,0.14)] hover:border-[#648BFF]/40 transition-colors"
               >
-                {/* Step Node Marker with Amber Accent */}
                 <div className="flex items-center gap-3 md:flex-col md:items-center shrink-0">
-                  <div className="w-12 h-12 rounded-xl bg-[#07080C] border border-[#FFB547]/40 flex items-center justify-center font-mono font-bold text-sm sm:text-base text-[#FFB547] shadow-md transition-all group-hover:border-[#FFB547] group-hover:shadow-[0_0_15px_rgba(255,181,71,0.25)]">
+                  <div className="timeline-step-badge w-11 h-11 rounded-lg bg-[#080D18] border border-[rgba(100,139,255,0.35)] flex items-center justify-center font-mono font-semibold text-sm text-[#648BFF] transition-colors duration-300">
                     {String(item.step).padStart(2, "0")}
                   </div>
-                  <span className="font-mono text-[10px] uppercase font-medium px-2 py-0.5 rounded bg-[#07080C] text-[#9097AD] border border-[rgba(255,255,255,0.06)] md:mt-2">
-                    {item.statusLabel}
+                  <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-[#080D18] text-[#42D9C8] border border-[rgba(167,179,198,0.14)]">
+                    {item.focusLabel}
                   </span>
                 </div>
 
-                {/* Content */}
-                <div className="space-y-3 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5F9] tracking-tight group-hover:text-[#FFB547] transition-colors">
-                      {item.title}
-                    </h3>
-                    {idx < t.exploring.steps.length - 1 && (
-                      <ArrowRight className="hidden lg:inline-block w-4 h-4 text-[#9097AD]" />
-                    )}
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-[#9097AD] leading-relaxed max-w-3xl font-sans">
+                <div className="space-y-2.5 flex-1">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#F5F7FC]">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-[#A7B3C6] leading-relaxed max-w-3xl">
                     {item.description}
                   </p>
-
-                  {/* Sub-topics explored */}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {item.topics.map((top, tIdx) => (
+                    {item.topics.map((topic, tIdx) => (
                       <span
                         key={tIdx}
-                        className="font-mono inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#07080C] border border-[rgba(255,255,255,0.06)] text-[10px] text-[#9097AD]"
+                        className="font-mono px-2.5 py-1 rounded-md bg-[#080D18] border border-[rgba(167,179,198,0.14)] text-[11px] text-[#A7B3C6]"
                       >
-                        <CheckCircle2 className="w-3 h-3 text-[#00E5FF]" />
-                        <span>{top}</span>
+                        {topic}
                       </span>
                     ))}
                   </div>

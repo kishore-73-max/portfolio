@@ -1,190 +1,146 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Terminal } from "@/components/Terminal";
-import { ParticleCanvas } from "@/components/ParticleCanvas";
-import {
-  ArrowRight,
-  Compass,
-  Mail,
-  ShieldCheck,
-  Cpu,
-  Code2,
-} from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 
 export function Hero() {
   const { t, data } = useLanguage();
-  const [tooltipVisible, setTooltipVisible] = useState(false);
-
-  const hasGithub = Boolean(data.links.github && data.links.github.trim() !== "");
 
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative min-h-[100svh] flex flex-col justify-center py-10 sm:py-16 lg:py-0 overflow-hidden bg-[#07080C] editorial-grid"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#080D18] editorial-grid border-b border-[rgba(167,179,198,0.12)] overflow-hidden"
     >
-      {/* Background Interactive Particle Field */}
-      <ParticleCanvas />
+      {/* Abstract Network-Inspired SVG Backdrop (subtle, static, non-distracting) */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.18]"
+        viewBox="0 0 1200 600"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g stroke="#648BFF" strokeOpacity="0.22" strokeWidth="1">
+          <line x1="780" y1="80" x2="960" y2="160" />
+          <line x1="960" y1="160" x2="1120" y2="110" />
+          <line x1="960" y1="160" x2="880" y2="310" />
+          <line x1="880" y1="310" x2="1080" y2="380" />
+          <line x1="1080" y1="380" x2="1160" y2="240" />
+          <line x1="780" y1="80" x2="660" y2="220" />
+          <line x1="660" y1="220" x2="880" y2="310" />
+        </g>
+        <g fill="#42D9C8" fillOpacity="0.45">
+          <circle cx="780" cy="80" r="3" />
+          <circle cx="960" cy="160" r="3.5" />
+          <circle cx="1120" cy="110" r="2.5" />
+          <circle cx="880" cy="310" r="3" />
+          <circle cx="1080" cy="380" r="3" />
+          <circle cx="1160" cy="240" r="2.5" />
+          <circle cx="660" cy="220" r="2.5" />
+        </g>
+      </svg>
 
-      {/* Static low-opacity radial glow (Hero: blue + cyan, 12-18%) */}
+      {/* Subtle architectural depth */}
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-gradient-to-tr from-[#3D5AFE]/15 to-[#00E5FF]/12 blur-[140px] pointer-events-none rounded-full"
+        className="absolute -top-28 right-0 w-[480px] h-[360px] bg-[#648BFF]/[0.07] blur-[130px] pointer-events-none rounded-full"
         aria-hidden="true"
       />
 
-      {/* Giant outlined background word */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none text-outline font-display font-black text-[clamp(6rem,18vw,18rem)] tracking-tighter opacity-[0.06] whitespace-nowrap z-0"
-        aria-hidden="true"
-      >
-        BUILDER
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex-1 flex flex-col justify-center">
-        {/* 12-Column Grid: Left Column Text, Right Column Terminal Visual (No photo in Hero, no overlaps) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center py-6">
-          
-          {/* LEFT COLUMN: Name, Headline, Badges, Buttons (col-span-7) */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-4 xl:space-y-5">
-            {/* Status & College Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#11131C] border border-[rgba(255,255,255,0.08)] shadow-sm text-xs font-mono text-[#9097AD]">
-              <span className="w-2 h-2 rounded-full bg-[#FFB547] animate-pulse" />
-              <span>{t.hero.badge}</span>
-              <span className="text-[rgba(255,255,255,0.2)]">•</span>
-              <span className="text-[#F4F5F9]">Vishnu Institute of Technology</span>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column: Main Identity & Positioning */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="hero-animate flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7B3C6]">
+              <span className="text-[#42D9C8]">{t.hero.eyebrow}</span>
+              <span aria-hidden="true">/</span>
+              {t.hero.metadata.map((item, idx) => (
+                <React.Fragment key={item}>
+                  <span className={idx === 2 ? "text-[#F5F7FC]" : ""}>{item}</span>
+                  {idx < t.hero.metadata.length - 1 && <span aria-hidden="true">·</span>}
+                </React.Fragment>
+              ))}
             </div>
 
-            {/* Name on exactly 2 lines: "Satya Kishore" / "Gollapalli", clamp(3rem, 7vw, 7rem) */}
-            <div className="space-y-1.5 w-full">
-              <span className="block text-[11px] font-mono tracking-widest uppercase text-[#9097AD]">
-                PORTFOLIO / 2026
-              </span>
+            <div className="space-y-3">
               <h1
                 id="hero-heading"
-                className="font-display font-extrabold tracking-tight text-gradient-accent leading-[0.92] select-none text-[clamp(3rem,6.8vw,7rem)] whitespace-normal"
+                className="hero-animate font-display font-bold tracking-[-0.035em] leading-[1.02] text-[#F5F7FC]"
+                style={{ fontSize: "clamp(2.3rem, 4.6vw, 3.9rem)" }}
               >
-                <span className="block whitespace-nowrap">Satya Kishore</span>
-                <span className="block whitespace-nowrap">Gollapalli</span>
+                {t.hero.name}
               </h1>
-              <p className="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-[#F4F5F9] tracking-tight pt-1">
-                Building at the intersection of <span className="text-[#FFB547]">Cybersecurity</span>, Software & AI.
-              </p>
-              <p className="font-mono text-xs sm:text-sm text-[#00E5FF] tracking-wide">
-                {t.hero.subtitle}
+
+              <p
+                className="hero-animate font-display font-semibold tracking-tight text-[#42D9C8]"
+                style={{ fontSize: "clamp(1.15rem, 2vw, 1.5rem)" }}
+              >
+                {t.hero.supportingLine}
               </p>
             </div>
 
-            {/* Bio Paragraph */}
-            <p className="text-[#9097AD] text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl font-sans">
-              An IT student exploring security, developing scalable software, and{" "}
-              <span className="highlight-amber">turning ideas into practical technology</span>.
+            <p className="hero-animate font-sans text-[#A7B3C6] text-base sm:text-[17px] leading-[1.7] max-w-2xl">
+              {t.hero.description}
             </p>
 
-            {/* Micro Feature Badges */}
-            <div className="flex flex-wrap gap-2 pt-0.5" aria-label="Core focus pillars">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#11131C] border border-[rgba(255,255,255,0.08)] text-xs font-mono text-[#F4F5F9]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#3D5AFE]" />
-                <span>Cybersecurity</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#11131C] border border-[rgba(255,255,255,0.08)] text-xs font-mono text-[#F4F5F9]">
-                <Cpu className="w-3.5 h-3.5 text-[#00E5FF]" />
-                <span>AI Automation</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#11131C] border border-[rgba(255,255,255,0.08)] text-xs font-mono text-[#F4F5F9]">
-                <Code2 className="w-3.5 h-3.5 text-[#8B5CFF]" />
-                <span>Software Development</span>
-              </span>
-            </div>
-
-            {/* Action Buttons: Primary is AMBER fill with dark text */}
-            <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
+            {/* Primary & Secondary CTAs */}
+            <div className="hero-animate flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#projects"
-                className="bg-[#FFB547] text-[#07080C] hover:bg-[#ffbe5e] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-display font-bold text-xs sm:text-sm shadow-lg shadow-[#FFB547]/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB547]"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#648BFF] hover:bg-[#5279f2] text-[#080D18] font-display font-bold text-sm tracking-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D9C8]"
               >
-                <span>{t.hero.buttons.viewProjects}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t.hero.buttons.exploreProjects}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
               <a
-                href="#journey"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131C] hover:bg-white/[0.05] text-[#F4F5F9] border border-[rgba(255,255,255,0.08)] hover:border-[#00E5FF] hover:text-[#00E5FF] font-medium text-xs sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                href={data.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#111B2D] hover:bg-[#162238] text-[#F5F7FC] border border-[rgba(167,179,198,0.2)] hover:border-[#42D9C8] font-sans font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#648BFF]"
               >
-                <Compass className="w-4 h-4 text-[#00E5FF]" />
-                <span>{t.hero.buttons.exploreJourney}</span>
+                <GithubIcon className="w-4 h-4 text-[#42D9C8]" />
+                <span>{t.hero.buttons.githubProfile}</span>
               </a>
-
-              <div className="relative inline-block">
-                {hasGithub ? (
-                  <a
-                    href={data.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131C] hover:bg-white/[0.05] text-[#F4F5F9] border border-[rgba(255,255,255,0.08)] hover:border-[#00E5FF] hover:text-[#00E5FF] font-medium text-xs sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
-                  >
-                    <GithubIcon className="w-4 h-4 text-[#F4F5F9]" />
-                    <span>{t.hero.buttons.github}</span>
-                  </a>
-                ) : (
-                  <div
-                    className="relative"
-                    onMouseEnter={() => setTooltipVisible(true)}
-                    onMouseLeave={() => setTooltipVisible(false)}
-                  >
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      className="cursor-not-allowed inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131C]/50 text-[#9097AD] border border-[rgba(255,255,255,0.08)] font-medium text-xs sm:text-sm opacity-60"
-                    >
-                      <GithubIcon className="w-4 h-4 text-[#9097AD]" />
-                      <span>{t.hero.buttons.github}</span>
-                    </button>
-                    {tooltipVisible && (
-                      <div
-                        role="tooltip"
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-[#11131C] text-[#F4F5F9] text-[11px] rounded shadow-lg border border-[rgba(255,255,255,0.08)] whitespace-nowrap z-30 font-mono"
-                      >
-                        GitHub handle pending in site.ts
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#11131C] hover:bg-white/[0.05] text-[#F4F5F9] border border-[rgba(255,255,255,0.08)] hover:border-[#3D5AFE] font-medium text-xs sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D5AFE]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-transparent hover:bg-[#111B2D] text-[#A7B3C6] hover:text-[#F5F7FC] border border-[rgba(167,179,198,0.16)] font-sans font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#648BFF]"
               >
-                <Mail className="w-4 h-4 text-[#3D5AFE]" />
-                <span>{t.hero.buttons.contact}</span>
+                <Mail className="w-4 h-4" />
+                <span>{t.hero.buttons.contactMe}</span>
               </a>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: FLOATING TERMINAL PANEL (col-span-5, centered, width ~460px, NO OVERLAPS) */}
-          <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center w-full">
-            <div className="w-full max-w-[460px] relative">
-              {/* Mono label above terminal */}
-              <div className="flex items-center gap-2 mb-2.5 font-mono text-xs text-[#00E5FF] tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse" />
-                <span>VIT BHIMAVARAM · IT</span>
+          {/* Right Column: Editorial Focus Matrix */}
+          <div className="lg:col-span-5 hero-animate">
+            <aside
+              className="rounded-2xl bg-[#111B2D] border border-[rgba(167,179,198,0.18)] overflow-hidden shadow-2xl shadow-black/40"
+              aria-label="Engineering and security focus areas"
+            >
+              <div className="h-[2px] w-full bg-gradient-to-r from-[#648BFF] to-[#42D9C8]" />
+              <div className="flex items-center justify-between px-5 py-3 bg-[#0C1322] border-b border-[rgba(167,179,198,0.12)] font-mono">
+                <span className="text-[11px] text-[#42D9C8]">kishore-73-max</span>
+                <span className="text-[10px] uppercase tracking-widest text-[#A7B3C6]">
+                  FOCUS // 2026
+                </span>
               </div>
-
-              {/* Soft blue/cyan and faint violet glow behind floating panel */}
-              <div
-                className="absolute -inset-4 bg-gradient-to-tr from-[#3D5AFE]/25 via-[#00E5FF]/18 to-[#8B5CFF]/20 blur-2xl rounded-3xl -z-10 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* Clean Terminal panel with NO overlaps */}
-              <Terminal className="w-full" />
-            </div>
+              <div className="divide-y divide-[rgba(167,179,198,0.1)] font-mono">
+                {t.hero.focusAreas.map((area) => (
+                  <div key={area.label} className="px-5 py-4 space-y-1">
+                    <span className="block text-[10px] uppercase tracking-widest text-[#648BFF]">
+                      {area.label}
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-[#F5F7FC] font-medium leading-relaxed">
+                      {area.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
-
         </div>
       </div>
     </section>

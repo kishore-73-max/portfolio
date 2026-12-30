@@ -1,20 +1,20 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { Project, StatusLegendItem } from "@/types/site";
+import Image from "next/image";
+import { Project } from "@/types/site";
 import { useLanguage } from "@/context/LanguageContext";
-import { X, CheckCircle, AlertCircle, Layers, Tag, ExternalLink } from "lucide-react";
+import { X, AlertCircle, ExternalLink } from "lucide-react";
+import { GithubIcon } from "@/components/icons/BrandIcons";
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
-  legend: StatusLegendItem[];
 }
 
-export function ProjectModal({ project, onClose, legend }: ProjectModalProps) {
+export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { t } = useLanguage();
 
-  // Close on Escape key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -33,38 +33,32 @@ export function ProjectModal({ project, onClose, legend }: ProjectModalProps) {
 
   if (!project) return null;
 
-  const currentLegend = legend.find((l) => l.status === project.status);
+  const { modalSections } = t.projects;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
     >
-      {/* Click outside backdrop to close */}
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      {/* Modal Card */}
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0D0E14] border border-[rgba(255,255,255,0.12)] shadow-2xl p-6 sm:p-8 space-y-6 z-10">
-        {/* Top Header Bar */}
-        <div className="flex items-start justify-between gap-4 border-b border-[rgba(255,255,255,0.08)] pb-4">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111B2D] border border-[rgba(167,179,198,0.22)] shadow-2xl p-6 sm:p-8 space-y-6 z-10">
+        {/* Header */}
+        <div className="flex items-start justify-between gap-4 border-b border-[rgba(167,179,198,0.14)] pb-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#00E5FF]">
-                {project.category}
+              <span className="font-mono text-xs text-[#42D9C8]">
+                {project.number} · {project.category}
               </span>
-              <span
-                className={`font-mono text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full border ${
-                  currentLegend?.colorClass || "border-[#3D5AFE]/50 text-[#00E5FF]"
-                }`}
-              >
-                {project.status === "Completed" ? "Live & Deployed" : project.status}
+              <span className="font-mono text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full border border-[rgba(100,139,255,0.4)] bg-[#080D18] text-[#F5F7FC]">
+                {project.status}
               </span>
             </div>
             <h3
               id="modal-project-title"
-              className="font-display text-2xl sm:text-3xl font-bold text-[#F2F3F7] tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FC]"
             >
               {project.title}
             </h3>
@@ -74,105 +68,118 @@ export function ProjectModal({ project, onClose, legend }: ProjectModalProps) {
             type="button"
             onClick={onClose}
             aria-label={t.projects.closeDetails}
-            className="p-1.5 rounded-lg text-[#8A8FA3] hover:text-white bg-[#050507] hover:bg-[#3D5AFE]/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D5AFE]"
+            className="p-2 rounded-lg text-[#A7B3C6] hover:text-[#F5F7FC] bg-[#080D18] hover:bg-[#0C1322] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#648BFF]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Detailed Description */}
-        <div className="space-y-3">
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#8A8FA3]">
-            Overview & Motivation
-          </h4>
-          <p className="text-[#F2F3F7] text-sm sm:text-base leading-relaxed font-sans">
-            {project.detailedDescription || project.description}
-          </p>
+        {/* Verified Project Banner */}
+        <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#080D18] border border-[rgba(167,179,198,0.16)]">
+          <Image
+            src={project.bannerSrc}
+            alt={project.bannerAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, 640px"
+            className="object-cover"
+          />
         </div>
 
-        {/* Features Explored */}
-        {project.features && project.features.length > 0 && (
-          <div className="space-y-3">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#8A8FA3] flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-[#00E5FF]" />
-              <span>{t.projects.featuresExploredLabel}</span>
+        {/* Case Study Sections */}
+        <div className="space-y-5 font-sans text-sm leading-[1.7]">
+          <section className="space-y-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#42D9C8]">
+              {modalSections.overview}
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#F2F3F7]">
-              {project.features.map((feat, fIdx) => (
-                <li key={fIdx} className="flex items-start gap-2.5 font-sans">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{feat}</span>
-                </li>
+            <p className="text-[#F5F7FC]">{project.caseStudy.overview}</p>
+          </section>
+
+          <section className="space-y-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#42D9C8]">
+              {modalSections.problem}
+            </h4>
+            <p className="text-[#A7B3C6]">{project.caseStudy.problem}</p>
+          </section>
+
+          <section className="space-y-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#42D9C8]">
+              {modalSections.approach}
+            </h4>
+            <p className="text-[#A7B3C6]">{project.caseStudy.approach}</p>
+          </section>
+
+          <section className="space-y-2">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#42D9C8]">
+              {modalSections.verifiedCapabilities}
+            </h4>
+            <ul className="space-y-1.5 list-disc list-inside text-[#A7B3C6]">
+              {project.caseStudy.verifiedCapabilities.map((item, idx) => (
+                <li key={idx}>{item}</li>
               ))}
             </ul>
-          </div>
-        )}
+          </section>
 
-        {/* Tech Tags */}
-        <div className="space-y-2">
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#8A8FA3] flex items-center gap-1.5">
-            <Tag className="w-4 h-4 text-[#3D5AFE]" />
-            <span>Technologies & Tools</span>
-          </h4>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag, tIdx) => (
-              <span
-                key={tIdx}
-                className="font-mono px-2.5 py-1 rounded-md bg-[#050507] border border-[rgba(255,255,255,0.08)] text-xs text-[#8A8FA3]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          <section className="space-y-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#42D9C8]">
+              {modalSections.currentStatus}
+            </h4>
+            <p className="text-[#F5F7FC]">{project.caseStudy.currentStatus}</p>
+          </section>
+
+          <section className="space-y-2 pt-1">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-[#A7B3C6]">
+              {modalSections.technologies}
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {project.tags.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className="font-mono px-2.5 py-1 rounded-md bg-[#080D18] border border-[rgba(167,179,198,0.16)] text-xs text-[#F5F7FC]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </section>
         </div>
 
-        {/* Disclaimers if applicable */}
-        {project.disclaimer && (
-          <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/40 text-xs text-amber-300/90 flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-            <span className="font-sans">{project.disclaimer}</span>
+        {/* Scope Disclaimer */}
+        {project.caseStudy.scopeNote && (
+          <div className="p-3.5 rounded-xl bg-[#080D18] border border-[#FFB86B]/30 text-xs text-[#FFB86B] flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{project.caseStudy.scopeNote}</span>
           </div>
         )}
 
-        {/* Development notes */}
-        {project.notes && (
-          <div className="p-3 rounded-lg bg-[#050507] border border-[rgba(255,255,255,0.06)] text-xs text-[#8A8FA3]">
-            <span className="font-mono font-semibold text-[#00E5FF]">ENGINEER NOTE:</span> {project.notes}
-          </div>
-        )}
-
-        {/* Actions Footer */}
-        <div className="pt-4 border-t border-[rgba(255,255,255,0.08)] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {project.demoUrl ? (
+        {/* Footer Actions */}
+        <div className="pt-4 border-t border-[rgba(167,179,198,0.14)] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {project.liveUrl && (
               <a
-                href={project.demoUrl}
+                href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gradient-accent inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-black font-display text-xs font-bold shadow-md shadow-[#3D5AFE]/30 transition-all hover:opacity-95"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#42D9C8] hover:bg-[#35c4b4] text-[#080D18] font-display text-xs font-bold transition-colors"
               >
-                <span>{t.projects.liveDemo}</span>
+                <span>{project.liveButtonLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="cursor-not-allowed inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#050507] text-[#8A8FA3] border border-[rgba(255,255,255,0.08)] text-xs font-mono opacity-50"
-              >
-                <span>{t.projects.liveDemo}</span>
-                <span className="text-[10px] bg-[#0D0E14] px-1.5 py-0.5 rounded text-[#8A8FA3]">
-                  {t.common.comingSoon}
-                </span>
-              </button>
             )}
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#080D18] hover:bg-[#0C1322] text-[#F5F7FC] border border-[rgba(167,179,198,0.2)] text-xs font-mono transition-colors"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>{project.repoButtonLabel}</span>
+            </a>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-[#050507] hover:bg-white/[0.05] text-[#F2F3F7] text-xs font-mono transition-colors border border-[rgba(255,255,255,0.08)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3D5AFE]"
+            className="px-4 py-2 rounded-lg bg-[#080D18] hover:bg-[#0C1322] text-[#F5F7FC] text-xs font-mono transition-colors border border-[rgba(167,179,198,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#648BFF]"
           >
             {t.projects.closeDetails}
           </button>

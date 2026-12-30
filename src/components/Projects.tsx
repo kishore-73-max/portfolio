@@ -1,157 +1,230 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { Project } from "@/types/site";
+import { Project, ProjectStatus } from "@/types/site";
 import { ProjectModal } from "@/components/ProjectModal";
-import { ExternalLink, Info, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { GithubIcon } from "@/components/icons/BrandIcons";
+
+function subscribeReducedMotion(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
+function getStatusStyle(status: ProjectStatus) {
+  switch (status) {
+    case "Public Source":
+      return "border-[#648BFF]/40 bg-[#648BFF]/12 text-[#648BFF]";
+    case "Live & Docs":
+      return "border-[#42D9C8]/40 bg-[#42D9C8]/12 text-[#42D9C8]";
+    case "Concept & Docs":
+    default:
+      return "border-[#FFB86B]/40 bg-[#FFB86B]/12 text-[#FFB86B]";
+  }
+}
 
 function ProjectCard({
   project,
-  index,
+  layout,
   onOpenDetails,
-  comingSoonTooltip,
-  liveDemoLabel,
-  viewDetailsLabel,
 }: {
   project: Project;
-  index: number;
+  layout: "split-left" | "split-right" | "wide-top";
   onOpenDetails: (p: Project) => void;
-  comingSoonTooltip: string;
-  liveDemoLabel: string;
-  viewDetailsLabel: string;
 }) {
-  const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [hovered, setHovered] = useState(false);
 
-  const hasDemo = Boolean(project.demoUrl && project.demoUrl.trim() !== "");
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
 
-  // Status badges mapping:
-  // Completed = green, Building = amber, Prototype = violet, Research = cyan, Idea = muted gray
-  const getStatusBadgeStyle = (status: Project["status"]) => {
-    switch (status) {
-      case "Completed":
-        return "border-[#2EE6A6]/40 bg-[#2EE6A6]/10 text-[#2EE6A6]";
-      case "Building":
-        return "border-[#FFB547]/40 bg-[#FFB547]/10 text-[#FFB547]";
-      case "Prototype":
-        return "border-[#8B5CFF]/40 bg-[#8B5CFF]/10 text-[#8B5CFF]";
-      case "Research":
-        return "border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#00E5FF]";
-      case "Idea":
-      default:
-        return "border-slate-500/40 bg-slate-500/10 text-[#9097AD]";
-    }
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (reducedMotion || !cardRef.current) return;
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch) return;
+
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: -y * 3.5,
+      ry: x * 3.5,
+    });
   };
 
-  const projectNumber = String(index + 1).padStart(2, "0");
+  const resetTilt = () => {
+    setHovered(false);
+    setTilt({ rx: 0, ry: 0 });
+  };
 
-  return (
-    <div className="w-full rounded-2xl bg-[#11131C] border border-[#8B5CFF]/30 hover:border-[#8B5CFF] p-6 sm:p-8 shadow-2xl hover:shadow-[0_0_35px_rgba(139,92,255,0.25)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 group relative">
-      {/* Big Outlined Number in Corner */}
-      <div className="absolute top-5 right-6 select-none pointer-events-none font-display font-black text-4xl sm:text-5xl text-outline-violet group-hover:text-outline-amber transition-colors">
-        {projectNumber}
+  const bannerBlock = (
+    <div className="relative overflow-hidden rounded-xl bg-[#080D18] border border-[rgba(167,179,198,0.16)] group-hover/card:border-[#42D9C8]/40 transition-colors">
+      <div
+        className={`relative w-full ${
+          layout === "wide-top"
+            ? "aspect-[3/1] min-h-[160px]"
+            : "aspect-[16/9] lg:h-full lg:min-h-[280px]"
+        } overflow-hidden`}
+      >
+        <Image
+          src={project.bannerSrc}
+          alt={project.bannerAlt}
+          fill
+          sizes={
+            layout === "wide-top"
+              ? "(max-width: 1024px) 100vw, 1100px"
+              : "(max-width: 1024px) 100vw, 620px"
+          }
+          className="object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
+        />
       </div>
+    </div>
+  );
 
+  const detailsBlock = (
+    <div className="flex flex-col justify-between space-y-6">
       <div className="space-y-4">
-        {/* Category & Status Badge */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center flex-wrap gap-3">
+          <span className="font-mono text-2xl sm:text-3xl font-semibold text-[#42D9C8]">
+            {project.number}
+          </span>
           <span
-            className={`font-mono text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadgeStyle(
+            className={`font-mono text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full border ${getStatusStyle(
               project.status
             )}`}
           >
-            {project.status === "Completed" ? "Live & Deployed" : project.status}
+            {project.status}
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[#9097AD]">
-            • {project.category}
+          <span className="font-mono text-xs text-[#A7B3C6]">
+            {project.category}
           </span>
         </div>
 
-        {/* Title & Description */}
-        <div className="space-y-2 pr-12">
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F4F5F9] group-hover:text-[#FFB547] transition-colors tracking-tight">
-            {project.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#9097AD] leading-relaxed line-clamp-3 font-sans">
-            {project.description}
-          </p>
-        </div>
+        <h3
+          className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-[#F5F7FC] transition-transform duration-300 ease-out group-hover/card:translate-x-1"
+          style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
+        >
+          {project.title}
+        </h3>
 
-        {/* Tech Tags */}
-        <div className="flex flex-wrap gap-1.5 pt-1">
+        <p className="font-sans text-sm sm:text-base text-[#A7B3C6] leading-[1.7]">
+          {project.summary}
+        </p>
+
+        <div className="flex flex-wrap gap-2 pt-1">
           {project.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="px-2.5 py-0.5 rounded bg-[#07080C] border border-[#8B5CFF]/20 font-mono text-[10px] text-[#9097AD] group-hover:text-[#F4F5F9] transition-colors"
+              className="px-2.5 py-1 rounded-md bg-[#080D18] border border-[rgba(167,179,198,0.14)] font-mono text-xs text-[#A7B3C6]"
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
-
-        {/* Key Features */}
-        {project.features && project.features.length > 0 && (
-          <ul className="space-y-1.5 pt-3 border-t border-[rgba(255,255,255,0.08)]">
-            {project.features.slice(0, 2).map((item, hIdx) => (
-              <li
-                key={hIdx}
-                className="text-xs text-[#9097AD] flex items-start gap-2 leading-relaxed"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span className="line-clamp-1">{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
 
-      {/* Action Buttons: Primary is AMBER fill */}
-      <div className="flex items-center gap-3 pt-6 mt-4 border-t border-[rgba(255,255,255,0.08)]">
-        {hasDemo ? (
+      {/* Working Links & Case Study Action */}
+      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[rgba(167,179,198,0.12)]">
+        {project.liveUrl ? (
           <a
-            href={project.demoUrl}
+            href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#FFB547] text-[#07080C] hover:bg-[#ffbe5e] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-display font-bold text-xs shadow-md shadow-[#FFB547]/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB547]"
+            className="group/btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#42D9C8] hover:bg-[#35c4b4] text-[#080D18] font-display font-bold text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <span>{liveDemoLabel}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <span>{project.liveButtonLabel}</span>
+            <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </a>
         ) : (
-          <div
-            className="relative"
-            onMouseEnter={() => setActiveTooltip(project.id)}
-            onMouseLeave={() => setActiveTooltip(null)}
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="group/btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#648BFF] hover:bg-[#5279f2] text-[#080D18] font-display font-bold text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#42D9C8]"
           >
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="cursor-not-allowed inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#07080C] text-[#9097AD] border border-[rgba(255,255,255,0.08)] font-medium text-xs opacity-60"
-            >
-              <span>{liveDemoLabel}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#9097AD]" />
-            </button>
-            {activeTooltip === project.id && (
-              <div
-                role="tooltip"
-                className="absolute bottom-full left-0 mb-2 px-2.5 py-1 bg-[#07080C] text-[#F4F5F9] text-[11px] rounded shadow-lg border border-[rgba(255,255,255,0.08)] whitespace-nowrap z-20 font-mono"
-              >
-                {comingSoonTooltip}
-              </div>
-            )}
-          </div>
+            <span>{project.primaryActionLabel}</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </button>
         )}
 
-        <button
-          type="button"
-          onClick={() => onOpenDetails(project)}
-          className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-[#07080C] hover:bg-white/[0.05] text-[#F4F5F9] border border-[rgba(255,255,255,0.08)] hover:border-[#00E5FF] hover:text-[#00E5FF] font-medium text-xs transition-colors"
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/repo inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#080D18] hover:bg-[#0C1322] text-[#F5F7FC] border border-[rgba(167,179,198,0.2)] hover:border-[#648BFF] font-sans font-medium text-xs sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#648BFF]"
         >
-          <span>{viewDetailsLabel}</span>
-        </button>
+          <GithubIcon className="w-4 h-4 text-[#A7B3C6] group-hover/repo:text-[#F5F7FC] transition-colors" />
+          <span>{project.repoButtonLabel}</span>
+        </a>
+
+        {project.liveUrl && (
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg bg-transparent hover:bg-[#080D18] text-[#A7B3C6] hover:text-[#F5F7FC] border border-[rgba(167,179,198,0.14)] font-mono text-xs transition-colors"
+          >
+            <span>{project.primaryActionLabel}</span>
+          </button>
+        )}
       </div>
     </div>
+  );
+
+  return (
+    <article
+      ref={cardRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={resetTilt}
+      style={{
+        transform:
+          hovered && !reducedMotion
+            ? `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+            : "perspective(1200px) rotateX(0deg) rotateY(0deg)",
+        transition: hovered ? "transform 0.12s ease-out" : "transform 0.35s ease-out",
+      }}
+      className="motion-project-card group/card rounded-2xl bg-[#111B2D]/80 border border-[rgba(167,179,198,0.16)] hover:border-[rgba(100,139,255,0.45)] p-6 sm:p-8 lg:p-10 shadow-xl shadow-black/25 transition-colors will-change-transform"
+    >
+      {layout === "wide-top" ? (
+        <div className="space-y-8">
+          {bannerBlock}
+          {detailsBlock}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div
+            className={`lg:col-span-7 ${
+              layout === "split-right" ? "lg:order-2" : "lg:order-1"
+            }`}
+          >
+            {bannerBlock}
+          </div>
+          <div
+            className={`lg:col-span-5 flex flex-col justify-center ${
+              layout === "split-right" ? "lg:order-1" : "lg:order-2"
+            }`}
+          >
+            {detailsBlock}
+          </div>
+        </div>
+      )}
+    </article>
   );
 }
 
@@ -159,90 +232,52 @@ export function Projects() {
   const { t } = useLanguage();
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
 
+  const getLayout = (index: number): "split-left" | "split-right" | "wide-top" => {
+    if (index === 0) return "split-left";
+    if (index === 1) return "split-right";
+    return "wide-top";
+  };
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-20 sm:py-28 border-t border-[rgba(255,255,255,0.08)] bg-[#100E2B] relative overflow-hidden"
+      className="py-20 sm:py-28 border-b border-[rgba(167,179,198,0.12)] bg-[#080D18]"
     >
-      {/* Static low-opacity radial glow (Projects: violet + blue 12-18%) */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-br from-[#8B5CFF]/18 to-[#3D5AFE]/15 blur-[160px] pointer-events-none rounded-full"
-        aria-hidden="true"
-      />
-
-      {/* Giant outlined background word */}
-      <div
-        className="absolute top-12 left-1/2 -translate-x-1/2 select-none pointer-events-none text-outline font-display font-black text-[clamp(6rem,18vw,18rem)] tracking-tighter opacity-[0.06] whitespace-nowrap z-0"
-        aria-hidden="true"
-      >
-        PROJECTS
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        {/* Header with Big Type and Highlight */}
-        <div className="max-w-3xl space-y-3 mb-10 sm:mb-12">
-          <span className="font-mono text-xs tracking-widest uppercase text-[#FFB547]">
-            03 / FEATURED WORK
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl space-y-2.5 mb-12 sm:mb-14">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#42D9C8]">
+            {t.projects.sectionLabel}
           </span>
-          <h2
-            id="projects-heading"
-            className="font-display text-[clamp(2.5rem,6.5vw,6rem)] font-extrabold tracking-tight leading-[0.95] text-[#F4F5F9]"
-          >
-            Selected <span className="text-[#FFB547]">Projects</span>
-          </h2>
-          <p className="text-[#9097AD] text-sm sm:text-base font-sans">
+          <div className="overflow-hidden">
+            <h2
+              id="projects-heading"
+              className="motion-heading-mask font-display font-bold tracking-[-0.025em] text-[#F5F7FC]"
+              style={{ fontSize: "clamp(1.85rem, 3.6vw, 3rem)" }}
+            >
+              {t.projects.sectionTitle}
+            </h2>
+          </div>
+          <p className="font-sans text-[#A7B3C6] text-sm sm:text-base">
             {t.projects.sectionSubtitle}
           </p>
         </div>
 
-        {/* Status Legend */}
-        <div className="mb-10 p-4 rounded-xl bg-[#11131C] border border-[rgba(255,255,255,0.08)] shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#F4F5F9] pb-2">
-            <Info className="w-4 h-4 text-[#FFB547]" />
-            <span>{t.projects.legendTitle}</span>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <div className="px-2.5 py-1.5 rounded-lg bg-[#07080C] border border-[#2EE6A6]/30 flex items-center gap-2 text-xs font-mono">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#2EE6A6]" />
-              <span className="text-[#2EE6A6] font-semibold">Completed / Live</span>
-            </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-[#07080C] border border-[#FFB547]/30 flex items-center gap-2 text-xs font-mono">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#FFB547]" />
-              <span className="text-[#FFB547] font-semibold">Building (Voicera AI)</span>
-            </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-[#07080C] border border-[#8B5CFF]/30 flex items-center gap-2 text-xs font-mono">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#8B5CFF]" />
-              <span className="text-[#8B5CFF] font-semibold">Prototype (Vedic Resonance)</span>
-            </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-[#07080C] border border-[#00E5FF]/30 flex items-center gap-2 text-xs font-mono">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#00E5FF]" />
-              <span className="text-[#00E5FF] font-semibold">Research (Cybersecurity)</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="space-y-10 sm:space-y-12">
           {t.projects.items.map((project, idx) => (
             <ProjectCard
               key={project.id}
               project={project}
-              index={idx}
+              layout={getLayout(idx)}
               onOpenDetails={setActiveModalProject}
-              comingSoonTooltip={t.projects.comingSoonTooltip}
-              liveDemoLabel={t.projects.liveDemo}
-              viewDetailsLabel={t.projects.viewDetails}
             />
           ))}
         </div>
       </div>
 
-      {/* Modal Dialog */}
       <ProjectModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}
-        legend={t.projects.legend}
       />
     </section>
   );

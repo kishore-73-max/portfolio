@@ -1,409 +1,429 @@
-import { SiteData } from "@/types/site";
+﻿import { SiteData } from "@/types/site";
 
 export const siteData: SiteData = {
   identity: {
     fullName: "Satya Kishore Gollapalli",
     displayName: "Kishore",
-    roles: [
-      "B.Tech IT Student",
-      "Cybersecurity Specialist in Training",
-      "Software Developer",
-      "AI Automation Builder",
-      "Student Entrepreneur",
-    ],
-    college: "Vishnu Institute of Technology, Bhimavaram, Andhra Pradesh, India",
+    githubUsername: "kishore-73-max",
+    college: "Vishnu Institute of Technology, Bhimavaram",
     gradYear: "2029",
+    country: "India",
   },
 
   links: {
     email: "satyakishore877@gmail.com",
     github: "https://github.com/kishore-73-max",
     linkedin: "https://in.linkedin.com/in/satyakishore-gollapalli-937597361",
-    portfolio: "https://voicera.in",
+    voicera: "https://voicera.in",
   },
 
   content: {
     meta: {
-      title: "Satya Kishore Gollapalli | Software Developer & Cybersecurity Enthusiast",
+      title: "Satya Kishore Gollapalli | Cybersecurity & Software Engineering Portfolio",
       description:
-        "Official portfolio of Satya Kishore Gollapalli (Kishore) — Information Technology student at Vishnu Institute of Technology, building scalable software, defensive cybersecurity systems, and AI automation.",
+        "Portfolio of Satya Kishore Gollapalli — B.Tech Information Technology student at Vishnu Institute of Technology (Class of 2029), exploring cybersecurity, software development, digital forensics, OSINT, AI automation, and cloud security.",
       keywords: [
         "Satya Kishore Gollapalli",
-        "Kishore",
+        "kishore-73-max",
+        "B.Tech IT",
         "Cybersecurity",
         "Software Development",
+        "Digital Forensics",
+        "OSINT",
         "AI Automation",
-        "VOICERA AI",
-        "voicera.in",
-        "n8n",
+        "Cloud Security",
+        "LINKVYUH",
+        "AEGIX",
+        "VOICERA",
         "Vishnu Institute of Technology",
-        "Portfolio",
       ],
     },
     nav: {
       home: "Home",
+      projects: "Projects",
       about: "About",
       skills: "Skills",
-      projects: "Projects",
-      achievements: "Achievements",
-      journey: "Journey",
+      achievements: "Milestones",
+      learning: "Roadmap",
       contact: "Contact",
     },
     hero: {
-      badge: "B.Tech IT · Class of 2029",
+      eyebrow: "Portfolio · 2026",
       name: "SATYA KISHORE GOLLAPALLI",
-      displayName: "Kishore",
-      headline: "Building at the intersection of Cybersecurity, Software & AI.",
-      subtitle: "Student. Developer in progress. Technology builder.",
-      bio: "An IT student exploring security, developing software, and turning ideas into practical technology.",
-      terminalWhoami: "IT Student | Cybersecurity Enthusiast",
-      terminalFocus: "Security | Software | AI Automation",
-      terminalStatus: "Learning. Building. Improving.",
-      buttons: {
-        viewProjects: "View Projects",
-        exploreJourney: "Explore My Journey",
-        github: "GitHub",
-        contact: "Contact",
-      },
-    },
-    about: {
-      sectionTitle: "Executive Summary",
-      sectionSubtitle: "Academic rigor, engineering mindset, and dedication to practical software.",
-      story1:
-        "I am an Information Technology student passionate about cybersecurity, software development, and AI-powered automation. I enjoy exploring technology, solving problems, taking part in hackathons, and building practical solutions.",
-      story2:
-        "My goal is to turn ideas into useful products, collaborate with talented people, and keep improving my technical skills.",
-      stats: {
-        collegeLabel: "Institution",
-        collegeValue: "Vishnu Institute of Technology",
-        degreeLabel: "Degree & Specialization",
-        degreeValue: "B.Tech in Information Technology",
-        gradLabel: "Expected Graduation",
-        gradValue: "2029",
-        locationLabel: "Location",
-        locationValue: "Bhimavaram, Andhra Pradesh, India",
-      },
-      values: [
-        {
-          title: "Engineering Discipline",
-          desc: "Grounding development in clean architecture, strong defensive principles, and reproducible code standards.",
-        },
-        {
-          title: "Rapid Prototyping",
-          desc: "Translating abstract technical requirements into functional, interactive software that delivers immediate value.",
-        },
-        {
-          title: "Continuous Mastery",
-          desc: "Actively mastering data structures, algorithms, and defensive systems to build resilient technology.",
-        },
+      supportingLine: "Building Technology. Exploring Security. Creating Impact.",
+      description:
+        "Information Technology student passionate about cybersecurity, software engineering and building practical technology solutions.",
+      metadata: [
+        "B.Tech IT",
+        "Vishnu Institute of Technology",
+        "Class of 2029",
+        "India",
       ],
-    },
-    skills: {
-      sectionTitle: "Technical Inventory",
-      sectionSubtitle:
-        "A transparent, verified breakdown of proficiencies across programming, systems, and security.",
-      note: "All skill classifications reflect demonstrable hands-on lab projects, university coursework, and live software builds.",
-      categories: [
-        {
-          title: "Programming Languages",
-          iconName: "Code2",
-          skills: [
-            { name: "Java", levelLabel: "Object-Oriented & Applied" },
-            { name: "Python", levelLabel: "Applied & Scripting" },
-            { name: "C", levelLabel: "Systems Fundamentals" },
-          ],
-        },
-        {
-          title: "Computer Science Foundations",
-          iconName: "Binary",
-          skills: [
-            { name: "DSA", levelLabel: "Active Problem Solving" },
-            { name: "Computer Networks", levelLabel: "TCP/IP & OSI Protocols" },
-            { name: "DBMS", levelLabel: "Relational Modeling & SQL" },
-            { name: "OOP", levelLabel: "Encapsulation & Architecture" },
-          ],
-        },
-        {
-          title: "Security & Applied Systems",
-          iconName: "Cpu",
-          skills: [
-            { name: "Cybersecurity", levelLabel: "Comprehensive Defense & Threat Analysis" },
-            { name: "AI Automation", levelLabel: "Agentic Workflows & Tool Use" },
-            { name: "n8n", levelLabel: "Workflow Orchestration" },
-            { name: "Git & GitHub", levelLabel: "Version Control & Review" },
-            { name: "Web Development", levelLabel: "Modern React & Next.js" },
-          ],
-        },
+      buttons: {
+        exploreProjects: "Explore Projects",
+        githubProfile: "GitHub Profile",
+        contactMe: "Contact Me",
+      },
+      focusAreas: [
+        { label: "Security", value: "Cybersecurity · Digital Forensics · OSINT" },
+        { label: "Engineering", value: "Software Development · Cloud Security" },
+        { label: "Automation", value: "AI Workflow Automation" },
+        { label: "Featured", value: "LINKVYUH · AEGIX · VOICERA" },
       ],
     },
     projects: {
-      sectionTitle: "Featured Deployments",
+      sectionLabel: "01 / Featured Projects",
+      sectionTitle: "Selected Engineering Work",
       sectionSubtitle:
-        "Live products, interactive prototypes, and security research initiatives.",
-      legendTitle: "Deployment Status",
-      legend: [
-        {
-          status: "Completed",
-          label: "Live & Deployed",
-          description: "Fully built, tested, and actively operating in production.",
-          colorClass: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
-        },
-        {
-          status: "Building",
-          label: "Active Development",
-          description: "Under active architecture iterations and feature build-out.",
-          colorClass: "border-blue-500/40 bg-blue-500/10 text-blue-400",
-        },
-        {
-          status: "Prototype",
-          label: "Interactive Prototype",
-          description: "Working client-side demonstration testing UI choreography.",
-          colorClass: "border-amber-500/40 bg-amber-500/10 text-amber-400",
-        },
-        {
-          status: "Research",
-          label: "Applied Research",
-          description: "Threat vector analysis, technical literature, and prototyping.",
-          colorClass: "border-purple-500/40 bg-purple-500/10 text-purple-400",
-        },
-        {
-          status: "Idea",
-          label: "Conceptual Phase",
-          description: "Feasibility modeling and architectural design.",
-          colorClass: "border-slate-500/40 bg-slate-500/10 text-slate-400",
-        },
-      ],
-      viewDetails: "Details",
+        "Three core projects spanning Android link security, cybercrime investigation intelligence, and voice automation.",
       closeDetails: "Close",
-      viewCode: "Source Code",
-      liveDemo: "Launch Live App",
-      comingSoonTooltip: "Coming soon — link will be added upon public release",
-      featuresExploredLabel: "Core Capabilities & Architecture",
+      modalSections: {
+        overview: "Overview",
+        problem: "Problem",
+        approach: "Architecture & Approach",
+        verifiedCapabilities: "Documented Scope & Capabilities",
+        currentStatus: "Current Status",
+        technologies: "Verified Stack & Concepts",
+      },
       items: [
         {
-          id: "voicera-ai",
-          title: "VOICERA AI",
-          category: "AI Automation / Production Startup",
-          status: "Completed",
-          description:
-            "An AI-powered voice receptionist designed to help businesses handle customer calls, appointments, and routine inquiries through automated workflows. Already built and live in production.",
-          detailedDescription:
-            "VOICERA AI is a production voice automation platform designed for forward-thinking businesses. It transforms customer interactions by deploying conversational voice bots that handle incoming inquiries, coordinate calendars, and eliminate receptionist bottlenecks with zero latency.",
-          features: [
-            "Production voice agent handling inbound and outbound customer calls",
-            "Autonomous appointment scheduling with Google Calendar sync",
-            "Intelligent conflict resolution and custom conversational branches",
-            "Structured lead capture and automated CRM ingestion pipelines",
-            "Multi-node n8n orchestration connecting webhooks, LLMs, and telephony",
-          ],
-          tags: ["Voice AI", "n8n", "Google Calendar", "Production", "Telephony"],
-          codeUrl: "",
-          demoUrl: "https://voicera.in",
-          notes:
-            "Fully built and operating at voicera.in. Active startup initiative delivering real-world voice infrastructure.",
-        },
-        {
-          id: "vedic-resonance",
-          title: "Vedic Resonance",
-          category: "Web Application / Wellness Technology",
-          status: "Prototype",
-          description:
-            "An immersive wellness web application combining breathing exercises, calming audio, and interactive visual environments.",
-          detailedDescription:
-            "A technical prototype exploring sensory web experiences. It blends mathematical pacing curves for breathing exercises with Web Audio API soundscapes and reactive graphical canvas elements for stress regulation.",
-          features: [
-            "Algorithmic rhythmic breathing pacing engine",
-            "Multi-track ambient soundscape mixer with Web Audio API",
-            "Minimalist, distraction-free sensory visualizer",
-            "Engineered for hackathon technical demonstrations and user testing",
-          ],
-          tags: ["Next.js", "Web Audio API", "Interactive UI", "Hackathon"],
-          codeUrl: "",
-          demoUrl: "",
-          disclaimer:
-            "Conceptual design and wellness technology prototype. Does not make medical or therapeutic claims.",
-          notes:
-            "Exploration of interactive audio-visual feedback loops for focused breathing.",
-        },
-        {
-          id: "smart-cybersecurity",
-          title: "Smart Cybersecurity Project",
-          category: "Cybersecurity / Threat Intelligence",
-          status: "Research",
-          description:
-            "Exploring hackathon ideas in network security, threat analysis, and intelligent security monitoring.",
-          detailedDescription:
-            "Applied defensive cybersecurity research project investigating telemetry anomaly heuristics, protocol validation, and automated incident triage pipelines for educational campus networks.",
-          features: [
-            "Defensive network topology modeling and attack vector simulation",
-            "Real-time packet inspection and anomaly pattern recognition",
-            "Automated alert consolidation and triage workflows",
-            "Evaluation of open-source SIEM engines and intrusion prevention rules",
-          ],
+          id: "linkvyuh",
+          number: "01",
+          title: "LINKVYUH",
+          category: "Android Cybersecurity",
+          status: "Public Source",
+          bannerSrc: "/project-assets/linkvyuh-banner.webp",
+          bannerAlt: "LINKVYUH — Intelligent Link Protection for Android",
+          summary:
+            "An Android cybersecurity application focused on phishing and malicious-link detection, helping users identify potentially dangerous URLs before opening them.",
           tags: [
-            "Network Security",
-            "Packet Analysis",
-            "Threat Modeling",
-            "Security Monitoring",
+            "Kotlin",
+            "Jetpack Compose",
+            "Material 3",
+            "Retrofit",
+            "OkHttp",
+            "FastAPI Backend",
           ],
-          codeUrl: "",
-          demoUrl: "",
-          notes:
-            "Actively researching hackathon problem statements and open-source detection engines.",
+          primaryActionLabel: "View Project",
+          repoUrl: "https://github.com/kishore-73-max/LINKVYUH-android",
+          repoButtonLabel: "GitHub Repository",
+          caseStudy: {
+            overview:
+              "LINKVYUH is an Android phishing and malicious-link detection client that intercepts tapped HTTP/HTTPS links before handing them off to an external browser, enforcing a fail-closed launch gate.",
+            problem:
+              "Mobile users frequently open deceptive URLs from SMS, chat apps, and email where link previews are cramped or missing. Simple blocklists fail silently offline, and basic regex checks can miss disguised domains.",
+            approach:
+              "Built around the premise that absence of proof is not proof of safety: the Android client registers ACTION_VIEW intent filters, validates URLs via ScanSessionGuard, queries a companion FastAPI backend, and routes every open request through BrowserLaunchGate.",
+            verifiedCapabilities: [
+              "System-wide HTTP/HTTPS link interception via Android ACTION_VIEW intent filters.",
+              "Session-safe automatic scanning with ScanSessionGuard to prevent stale response overwrites.",
+              "Fail-closed BrowserLaunchGate blocking CONFIRMED_MALICIOUS links and requiring bound confirmation for SUSPICIOUS, UNKNOWN, or INCOMPLETE_SCAN states.",
+              "Displays local URL heuristic signals (IPv4 hosts, Punycode/IDN homographs, embedded credentials, brand subdomain spoofing) alongside verification coverage gaps.",
+              "Hardened release networking with cleartext disabled, R8 minification, and JVM unit tests.",
+            ],
+            currentStatus:
+              "Android project with publicly available source code (active functional prototype). Companion FastAPI backend is maintained separately; external threat-intelligence feeds are disabled by default.",
+            scopeNote:
+              "No URL scanner can guarantee a website is completely safe. Results reflect only the layers verified at scan time.",
+          },
+        },
+        {
+          id: "aegix",
+          number: "02",
+          title: "AEGIX",
+          category: "Cybercrime Investigation Intelligence",
+          status: "Concept & Docs",
+          bannerSrc: "/project-assets/aegix-banner.jpg",
+          bannerAlt: "AEGIX — Memory-Powered Cybercrime Investigation Intelligence",
+          summary:
+            "Memory-powered cybercrime investigation intelligence designed to help organize digital evidence, identify investigation indicators and connect related cases using a Retain, Recall and Reflect memory approach.",
+          tags: [
+            "Digital Forensics",
+            "Retain · Recall · Reflect",
+            "Indicator Correlation",
+            "Case Memory",
+          ],
+          primaryActionLabel: "Explore Project",
+          repoUrl: "https://github.com/kishore-73-max/AEGIX",
+          repoButtonLabel: "GitHub Documentation",
+          caseStudy: {
+            overview:
+              "AEGIX is an investigator-assist concept for organizing digital evidence, extracting observable investigation indicators, and connecting related cybercrime cases through a persistent case-memory workflow.",
+            problem:
+              "Cybercrime investigations generate scattered artifacts—suspicious URLs, domains, IP addresses, file hashes, phone numbers, and transaction references—making it difficult to spot patterns across separate cases.",
+            approach:
+              "Structured around a three-part memory cycle (Retain, Recall, Reflect) inspired by the Hindsight approach to agent memory, keeping automated correlation strictly as leads for human investigator review.",
+            verifiedCapabilities: [
+              "Intended workflow: Case workspace, evidence parsing, indicator extraction, cross-case correlation, and investigator confirmation.",
+              "Intended memory cycle: Retain confirmed facts, Recall relevant prior case context, and Reflect on investigator feedback.",
+              "Designed for financial cybercrime scenarios such as phishing campaigns, impersonation scams, suspicious APKs, and payment fraud reports.",
+            ],
+            currentStatus:
+              "Early-stage concept and documentation-only public release. The public repository publishes the project overview and intended architecture only; complete application source code is not publicly available.",
+            scopeNote:
+              "Capabilities listed above represent the documented design and intended workflow, not a publicly released runnable application.",
+          },
+        },
+        {
+          id: "voicera",
+          number: "03",
+          title: "VOICERA",
+          category: "AI Voice Automation",
+          status: "Live & Docs",
+          bannerSrc: "/project-assets/voicera-banner.png",
+          bannerAlt: "VOICERA — AI-Powered Voice Automation for Businesses",
+          summary:
+            "AI-powered voice automation for businesses, designed to help handle incoming customer enquiries, clinic and hospital calls, appointment enquiries and routine communication.",
+          tags: [
+            "Voice Automation",
+            "Inbound Enquiries",
+            "Appointment Handling",
+            "Clinic & Business Calls",
+          ],
+          primaryActionLabel: "View Details",
+          repoUrl: "https://github.com/kishore-73-max/VOICERA",
+          repoButtonLabel: "GitHub Documentation",
+          liveUrl: "https://voicera.in",
+          liveButtonLabel: "Visit Website",
+          caseStudy: {
+            overview:
+              "VOICERA is an AI-powered voice automation initiative built to help businesses, clinics, and hospitals manage routine incoming customer enquiries and appointment requests.",
+            problem:
+              "Reception and support teams often face high volumes of repetitive inbound questions and scheduling enquiries during peak hours or outside business hours.",
+            approach:
+              "Provide an AI voice assistant layer that answers standard enquiries, qualifies appointment requests, and escalates complex needs to human staff.",
+            verifiedCapabilities: [
+              "Inbound customer enquiry handling for standard business FAQs and scheduling requests.",
+              "Designed for clinic, hospital, and service-business reception workflows.",
+              "Structured routing to escalate non-routine or sensitive matters to human staff.",
+            ],
+            currentStatus:
+              "Official website is live at voicera.in with public overview documentation on GitHub. Internal source code, backend infrastructure, and third-party integration specifications are not published in the public repository.",
+            scopeNote:
+              "Automated voice handling is intended for routine administrative enquiries—not medical advice or emergency triage.",
+          },
         },
       ],
+    },
+    about: {
+      sectionLabel: "02 / About Me",
+      sectionTitle: "Engineering & Security Mindset",
+      sectionSubtitle:
+        "B.Tech Information Technology student building practical software and studying how systems stay resilient.",
+      paragraphs: [
+        "I am pursuing a B.Tech in Information Technology at Vishnu Institute of Technology, Bhimavaram (Class of 2029). My work focuses on the intersection of software engineering and defensive security—building tools that solve concrete problems rather than stopping at theory.",
+        "Across my projects, I explore how applications behave under real constraints: fail-closed URL validation in Android (LINKVYUH), structured digital evidence workflows (AEGIX), and automated voice communication for businesses (VOICERA).",
+        "Alongside development, I am actively studying digital forensics, OSINT techniques, network security, and cloud security fundamentals as part of my continuous technical growth.",
+      ],
+      interestsTitle: "Core Focus Areas",
+      interests: [
+        {
+          title: "Cybersecurity",
+          desc: "Phishing detection, defensive application design, and fail-closed security gates.",
+        },
+        {
+          title: "Software Engineering",
+          desc: "Building reliable Android, backend API, and modern web applications.",
+        },
+        {
+          title: "Digital Forensics & OSINT",
+          desc: "Evidence organization, indicator extraction, and open-source intelligence analysis.",
+        },
+        {
+          title: "AI Automation & Cloud Security",
+          desc: "Practical voice/workflow automation and securing modern cloud-connected systems.",
+        },
+      ],
+      cardCaption: {
+        name: "Satya Kishore Gollapalli",
+        subtitle: "B.Tech IT · Class of 2029",
+        location: "Vishnu Institute of Technology, India",
+      },
+    },
+    skills: {
+      sectionLabel: "03 / Technical Skills",
+      sectionTitle: "Skills & Focus Areas",
+      sectionSubtitle:
+        "Honest capability levels reflecting hands-on project builds, coursework, and active study.",
+      groups: [
+        {
+          title: "Programming",
+          items: [
+            { name: "Kotlin", level: "Hands-on Experience" },
+            { name: "Python", level: "Practicing" },
+            { name: "Java", level: "Practicing" },
+            { name: "TypeScript", level: "Practicing" },
+          ],
+        },
+        {
+          title: "Computer Science Fundamentals",
+          items: [
+            { name: "Data Structures & Algorithms", level: "Practicing" },
+            { name: "Object-Oriented Programming", level: "Practicing" },
+            { name: "Computer Networks", level: "Learning" },
+            { name: "Database Management Systems", level: "Learning" },
+          ],
+        },
+        {
+          title: "Cybersecurity & Digital Forensics",
+          items: [
+            { name: "Phishing & URL Analysis", level: "Hands-on Experience" },
+            { name: "Digital Forensics", level: "Learning" },
+            { name: "OSINT", level: "Learning" },
+            { name: "Cloud & Network Security", level: "Learning" },
+          ],
+        },
+        {
+          title: "Development Tools",
+          items: [
+            { name: "Git & GitHub", level: "Hands-on Experience" },
+            { name: "Jetpack Compose & Android SDK", level: "Hands-on Experience" },
+            { name: "Next.js & Tailwind CSS", level: "Hands-on Experience" },
+            { name: "FastAPI & REST APIs", level: "Practicing" },
+          ],
+        },
+        {
+          title: "AI Automation",
+          items: [
+            { name: "Voice Workflow Automation", level: "Hands-on Experience" },
+            { name: "Agentic Memory Concepts", level: "Learning" },
+          ],
+        },
+      ],
+      note: "All labels reflect genuine hands-on implementation or active coursework—no percentage meters or inflated rankings.",
     },
     achievements: {
-      sectionTitle: "Honors & Leadership",
+      sectionLabel: "04 / Milestones",
+      sectionTitle: "Verified Milestones",
       sectionSubtitle:
-        "Verified engineering milestones, competitive hackathons, and team leadership.",
-      noDateNotice: "Milestones presented without chronological pressure or artificial ranks.",
+        "Documented academic achievements and public engineering releases.",
       items: [
         {
-          id: "sih",
-          title: "Smart India Hackathon, Participation",
-          organization: "Ministry of Education & AICTE",
-          type: "National Level Innovation",
-          description:
-            "Selected and participated in India's premier national hackathon, collaborating under high-pressure conditions to engineer scalable software solutions for institutional challenges.",
-          highlightBadge: "National Level",
-        },
-        {
           id: "iot-workshop",
-          title: "IoT Workshop Winner",
+          title: "IoT Workshop Achievement",
           organization: "Vishnu Institute of Technology",
-          type: "Technical Engineering Challenge",
+          type: "Technical Workshop",
           description:
-            "Secured 1st place in the university IoT engineering workshop through rapid hardware-software prototyping, sensor integration, and live systems demonstration.",
-          highlightBadge: "1st Place Winner",
+            "Recognized at the IoT Workshop hosted by Vishnu Institute of Technology for building and demonstrating a working hardware-software prototype.",
+          badge: "Verified",
         },
         {
-          id: "student-leadership",
-          title: "Student Leadership & Team Coordination",
-          organization: "Department of Information Technology",
-          type: "Institutional Leadership",
+          id: "linkvyuh-release",
+          title: "LINKVYUH Open-Source Android Release",
+          organization: "GitHub · kishore-73-max",
+          type: "Software & Security Build",
           description:
-            "Coordinated student technical cohorts, facilitated peer code review circles, and directed collaborative milestones for semester engineering projects.",
-          highlightBadge: "Leadership",
+            "Published the Kotlin and Jetpack Compose Android client featuring fail-closed browser gating, session guards, and URL heuristic inspection.",
+          badge: "Public Code",
         },
         {
-          id: "ai-automation-dev",
-          title: "AI Automation Product Development",
-          organization: "VOICERA AI Initiative",
-          type: "Production Engineering",
+          id: "voicera-live",
+          title: "VOICERA Website & Public Documentation",
+          organization: "voicera.in",
+          type: "Live Web Presence",
           description:
-            "Engineered and launched VOICERA AI (voicera.in), creating production-grade voice workflows and scheduling integrations for real business operations.",
-          highlightBadge: "Live Builder",
+            "Launched the public website for VOICERA alongside structured product documentation on GitHub.",
+          badge: "Live Site",
         },
       ],
     },
-    exploring: {
-      sectionTitle: "Technical Trajectory",
+    learning: {
+      sectionLabel: "05 / Learning Roadmap",
+      sectionTitle: "Continuous Technical Growth",
       sectionSubtitle:
-        "A structured roadmap of active computational study, defensive security, and scalable software building.",
-      steps: [
+        "Core computer science, defensive security, and engineering areas I am actively developing.",
+      items: [
         {
           step: 1,
-          title: "Java & Data Structures",
-          statusLabel: "Active Practice",
+          title: "Java and DSA",
+          focusLabel: "Practicing",
           description:
-            "Deepening mastery of algorithmic complexity, tree traversals, dynamic programming, and computational logic in Java.",
-          topics: ["Object-Oriented Design", "Collections Framework", "Algorithm Optimization", "Complexity Analysis"],
+            "Strengthening problem-solving speed and algorithmic reasoning through regular Java data structures and algorithms practice.",
+          topics: ["Arrays & Strings", "Trees & Graphs", "Dynamic Programming", "OOP Design"],
         },
         {
           step: 2,
-          title: "Defensive Cybersecurity Systems",
-          statusLabel: "Advanced Study",
+          title: "Cybersecurity Fundamentals",
+          focusLabel: "Active Study",
           description:
-            "Analyzing network security models, packet inspection architectures, access control hierarchies, and infrastructure defense.",
-          topics: ["Network Protocol Security", "Vulnerability Assessment", "Threat Modeling", "Defensive Operations"],
+            "Deepening understanding of threat models, authentication hygiene, phishing mechanics, and defensive application patterns.",
+          topics: ["Threat Modeling", "URL & Spoofing Signals", "Secure Client Design"],
         },
         {
           step: 3,
-          title: "Modern Software Architecture",
-          statusLabel: "Production Focus",
+          title: "Digital Forensics",
+          focusLabel: "Learning",
           description:
-            "Architecting clean, type-safe full-stack software with Next.js, TypeScript, scalable databases, and modular design patterns.",
-          topics: ["Enterprise TypeScript", "Server Architecture", "State Choreography", "REST & API Design"],
+            "Studying evidence preservation, observable indicator extraction, and structured case correlation methodologies.",
+          topics: ["Artifact Analysis", "IOC Extraction", "Evidence Provenance", "OSINT"],
         },
         {
           step: 4,
-          title: "Enterprise AI & Voice Automation",
-          statusLabel: "Production Proven",
+          title: "Network Security",
+          focusLabel: "Learning",
           description:
-            "Building robust voice agents and business automation pipelines with n8n, LLM tool-calling, and custom webhook integrations.",
-          topics: ["Voice Agent Pipelines", "n8n Infrastructure", "Telephony Gateways", "LLM Integration"],
+            "Exploring TCP/IP, DNS behavior, TLS transport security, and how network-level controls protect endpoints.",
+          topics: ["TCP/IP", "DNS & HTTPS", "Traffic Inspection"],
         },
         {
           step: 5,
-          title: "Open Source & Collaborative Git",
-          statusLabel: "Expanding",
+          title: "Software Engineering",
+          focusLabel: "Practicing",
           description:
-            "Practicing disciplined Git hygiene, code review standards, documentation rigor, and participating in open technology.",
-          topics: ["Rebase & Branch Hygiene", "Semantic Versioning", "CI/CD Foundations", "Open Source Repositories"],
+            "Improving code modularity, automated unit testing, API contracts, and clean release engineering workflows.",
+          topics: ["Kotlin & Android", "FastAPI", "Next.js & TypeScript", "Unit Testing"],
         },
         {
           step: 6,
-          title: "Competitive Hackathons & Innovation",
-          statusLabel: "Ongoing",
+          title: "Cloud Security",
+          focusLabel: "Learning",
           description:
-            "Uniting with top engineering peers to transform complex industry problem statements into working, scalable prototypes.",
-          topics: ["Rapid Execution", "Product Pitches", "System Resilience", "Cross-Domain Synergy"],
+            "Learning identity and access management, secure API hosting, and defense-in-depth for cloud-deployed services.",
+          topics: ["IAM & Least Privilege", "HTTPS Endpoints", "Environment Isolation"],
         },
       ],
     },
     contact: {
-      sectionTitle: "Direct Engagement",
-      headline: "Have an idea? Let's build something meaningful.",
+      sectionLabel: "06 / Contact",
+      sectionTitle: "Get in Touch",
+      headline: "Open to engineering & security conversations.",
       subtext:
-        "Open to conversations regarding software engineering, cybersecurity initiatives, hackathons, and AI workflow automation. Reach out directly.",
-      emailButton: "Send an Email",
+        "Reach out for technical discussions, software engineering collaborations, cybersecurity learning, or internship opportunities.",
+      emailButton: "Send Email",
       copyEmail: "Copy Email Address",
-      copied: "Copied to clipboard!",
+      copied: "Email copied",
       channels: [
         {
           name: "Email",
           type: "email",
           label: "Direct Email",
-          description: "satyakishore877@gmail.com — Best for inquiries and technical discussions.",
+          description: "satyakishore877@gmail.com",
+          actionText: "Open Mail Client",
         },
         {
           name: "GitHub",
           type: "github",
-          label: "Code & Repositories",
-          description: "github.com/kishore-73-max — Explore source code, labs, and implementations.",
+          label: "Source & Documentation",
+          description: "github.com/kishore-73-max",
+          actionText: "View GitHub Profile",
         },
         {
           name: "LinkedIn",
           type: "linkedin",
-          label: "Professional Profile",
-          description: "Connect for engineering networks, hackathons, and academic collaborations.",
-        },
-        {
-          name: "Portfolio",
-          type: "portfolio",
-          label: "VOICERA AI Production",
-          description: "voicera.in — Explore the live voice automation platform.",
+          label: "Professional Network",
+          description: "Satya Kishore Gollapalli",
+          actionText: "Connect on LinkedIn",
         },
       ],
-      honestDisclaimer:
-        "All links are verified and active.",
     },
     footer: {
-      tagline: "Engineered with curiosity, precision, and honest craftsmanship.",
-      designedBy: "Designed and built by Kishore.",
+      designedBy: "Designed and built by Satya Kishore Gollapalli.",
       rights: "All rights reserved.",
       backToTop: "Back to top",
+      integrityNote:
+        "Verified student portfolio — accurate project statuses, no inflated metrics.",
     },
     common: {
-      comingSoon: "Coming soon",
-      statusBadge: {
-        Completed: "Live & Deployed",
-        Building: "Active Development",
-        Prototype: "Interactive Prototype",
-        Research: "Applied Research",
-        Idea: "Conceptual Phase",
-      },
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
       skipToContent: "Skip to main content",

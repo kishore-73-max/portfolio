@@ -2,104 +2,72 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Award, Trophy, Users, Lightbulb, ShieldCheck } from "lucide-react";
 
 export function Achievements() {
   const { t } = useLanguage();
-
-  const getAchievementIcon = (id: string) => {
-    switch (id) {
-      case "sih":
-        return <Trophy className="w-5 h-5 text-[#FFB547]" />;
-      case "iot-workshop":
-        return <Award className="w-5 h-5 text-[#00E5FF]" />;
-      case "student-leadership":
-        return <Users className="w-5 h-5 text-[#3D5AFE]" />;
-      case "ai-automation-dev":
-      default:
-        return <Lightbulb className="w-5 h-5 text-[#8B5CFF]" />;
-    }
-  };
 
   return (
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="py-20 sm:py-28 border-t border-[rgba(255,255,255,0.08)] bg-[#0C0E16] relative overflow-hidden"
+      className="py-20 sm:py-28 border-b border-[rgba(167,179,198,0.12)] bg-[#0C1322]"
     >
-      {/* Static low-opacity radial glow (Achievements: amber 12-18%) */}
-      <div
-        className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[360px] bg-[#FFB547]/14 blur-[140px] pointer-events-none rounded-full"
-        aria-hidden="true"
-      />
-
-      {/* Giant outlined background word */}
-      <div
-        className="absolute top-12 left-1/2 -translate-x-1/2 select-none pointer-events-none text-outline font-display font-black text-[clamp(6rem,18vw,18rem)] tracking-tighter opacity-[0.06] whitespace-nowrap z-0"
-        aria-hidden="true"
-      >
-        HONORS
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header with Big Type and Highlight */}
-        <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
-          <span className="font-mono text-xs tracking-widest uppercase text-[#FFB547]">
-            04 / HONORS & MILESTONES
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl space-y-2.5 mb-14">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFB86B]">
+            {t.achievements.sectionLabel}
           </span>
-          <h2
-            id="achievements-heading"
-            className="font-display text-[clamp(2.5rem,6.5vw,6rem)] font-extrabold tracking-tight leading-[0.95] text-[#F4F5F9]"
-          >
-            Honors & <span className="text-[#FFB547]">Milestones</span>
-          </h2>
-          <p className="text-[#9097AD] text-sm sm:text-base font-sans">
+          <div className="overflow-hidden">
+            <h2
+              id="achievements-heading"
+              className="motion-heading-mask font-display font-bold tracking-[-0.025em] text-[#F5F7FC]"
+              style={{ fontSize: "clamp(1.85rem, 3.6vw, 3rem)" }}
+            >
+              {t.achievements.sectionTitle}
+            </h2>
+          </div>
+          <p className="font-sans text-[#A7B3C6] text-sm sm:text-base">
             {t.achievements.sectionSubtitle}
           </p>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {t.achievements.items.map((item) => (
+        {/* Horizontal Editorial List Rows */}
+        <div className="motion-stagger-group divide-y divide-[rgba(167,179,198,0.14)] border-y border-[rgba(167,179,198,0.14)]">
+          {t.achievements.items.map((item, idx) => (
             <div
               key={item.id}
-              className="p-6 sm:p-8 rounded-2xl bg-[#11131C] border border-[rgba(255,255,255,0.08)] hover:border-[#FFB547]/50 shadow-xl flex flex-col justify-between space-y-5 transition-all hover:-translate-y-1 h-full"
+              className="motion-stagger-item py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
             >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#07080C] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
-                    {getAchievementIcon(item.id)}
-                  </div>
-                  <span className="font-mono text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full bg-[#07080C] border border-[#FFB547]/40 text-[#FFB547]">
-                    {item.highlightBadge}
-                  </span>
+              <div className="md:col-span-4 flex items-start gap-4">
+                <span className="font-mono text-sm font-semibold text-[#648BFF] pt-0.5">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <div className="space-y-1">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#A7B3C6]">
+                    {item.organization}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#42D9C8]">
+                    {item.type}
+                  </p>
                 </div>
+              </div>
 
-                <div className="space-y-1.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#9097AD]">
-                    {item.organization} • {item.type}
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-[#F4F5F9] tracking-tight">
-                    {item.title}
-                  </h3>
-                </div>
-
-                <p className="text-[#9097AD] text-xs sm:text-sm leading-relaxed font-sans">
+              <div className="md:col-span-6 space-y-1.5">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[#F5F7FC]">
+                  {item.title}
+                </h3>
+                <p className="font-sans text-xs sm:text-sm text-[#A7B3C6] leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[rgba(255,255,255,0.08)] flex items-center gap-2 text-[11px] font-mono text-[#9097AD]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#2EE6A6]" />
-                <span>Verified milestone</span>
+              <div className="md:col-span-2 flex md:justify-end">
+                <span className="font-mono text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full bg-[#111B2D] border border-[rgba(167,179,198,0.2)] text-[#FFB86B]">
+                  {item.badge}
+                </span>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Strict Honesty Notice */}
-        <div className="mt-8 text-center text-xs font-mono text-[#9097AD]/70">
-          <p>{t.achievements.noDateNotice}</p>
         </div>
       </div>
     </section>

@@ -1,64 +1,66 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { GrainOverlay } from "@/components/GrainOverlay";
-import { CustomCursor } from "@/components/CustomCursor";
-import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kishore-portfolio.local"),
+  metadataBase: new URL("https://portfolio-zeta-puce-nxn0iysngp.vercel.app"),
   title: {
-    default: "Satya Kishore Gollapalli | Software Developer & Cybersecurity",
+    default: "Satya Kishore Gollapalli | Software & Cybersecurity Portfolio",
     template: "%s | Satya Kishore Gollapalli",
   },
   description:
-    "Official portfolio of Satya Kishore Gollapalli (Kishore) — Information Technology student at Vishnu Institute of Technology, building scalable software, defensive cybersecurity systems, and AI automation.",
+    "Portfolio of Satya Kishore Gollapalli (Kishore) — B.Tech IT student at Vishnu Institute of Technology, exploring software development, cybersecurity, digital forensics, and AI automation.",
   keywords: [
     "Satya Kishore Gollapalli",
     "Kishore",
-    "Cybersecurity Enthusiast",
-    "Software Developer",
+    "B.Tech IT",
+    "Cybersecurity",
+    "Digital Forensics",
+    "Software Development",
     "AI Automation",
     "VOICERA AI",
+    "LINKVYUH",
+    "AEGIX",
     "Vedic Resonance",
-    "voicera.in",
     "Vishnu Institute of Technology",
   ],
   authors: [{ name: "Satya Kishore Gollapalli" }],
   creator: "Satya Kishore Gollapalli",
   openGraph: {
-    title: "Satya Kishore Gollapalli | Software Developer & Cybersecurity",
+    title: "Satya Kishore Gollapalli | Software & Cybersecurity Portfolio",
     description:
-      "Official portfolio of Satya Kishore Gollapalli (Kishore) — Information Technology student at Vishnu Institute of Technology.",
+      "I build useful software and explore how to make digital systems safer. B.Tech IT student at Vishnu Institute of Technology.",
     type: "website",
     locale: "en_US",
-    siteName: "Satya Kishore Gollapalli Portfolio",
+    siteName: "Satya Kishore Gollapalli",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Satya Kishore Gollapalli | Software Developer & Cybersecurity",
+    title: "Satya Kishore Gollapalli | Software & Cybersecurity Portfolio",
     description:
-      "Building at the intersection of Cybersecurity, Software & AI. Student at Vishnu Institute of Technology.",
+      "I build useful software and explore how to make digital systems safer.",
   },
   robots: {
     index: true,
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#080D18",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -81,16 +83,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#050507] text-[#F2F3F7] font-sans antialiased selection:bg-[#3D5AFE] selection:text-white">
-        <LanguageProvider>
-          <Preloader />
-          <CustomCursor />
-          <GrainOverlay />
-          <SmoothScroll>{children}</SmoothScroll>
-        </LanguageProvider>
+      <body className="min-h-screen flex flex-col bg-[#080D18] text-[#F5F7FC] font-sans antialiased selection:bg-[#648BFF] selection:text-[#080D18]">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

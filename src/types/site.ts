@@ -1,29 +1,41 @@
-export type ProjectStatus = "Idea" | "Prototype" | "Building" | "Completed" | "Research";
+export type ProjectStatus =
+  | "Public Source"
+  | "Concept & Docs"
+  | "Live & Docs";
+
+export interface ProjectCaseStudy {
+  overview: string;
+  problem: string;
+  approach: string;
+  verifiedCapabilities: string[];
+  currentStatus: string;
+  scopeNote?: string;
+}
 
 export interface Project {
   id: string;
+  number: string;
   title: string;
   category: string;
   status: ProjectStatus;
-  description: string;
-  detailedDescription?: string;
-  features: string[];
+  bannerSrc: string;
+  bannerAlt: string;
+  summary: string;
   tags: string[];
-  codeUrl: string;
-  demoUrl: string;
-  disclaimer?: string;
-  notes?: string;
+  primaryActionLabel: string;
+  repoUrl: string;
+  repoButtonLabel: string;
+  liveUrl?: string;
+  liveButtonLabel?: string;
+  caseStudy: ProjectCaseStudy;
 }
 
-export interface SkillItem {
-  name: string;
-  levelLabel: string;
-}
-
-export interface SkillCategory {
+export interface SkillGroup {
   title: string;
-  iconName: string;
-  skills: SkillItem[];
+  items: {
+    name: string;
+    level: "Learning" | "Practicing" | "Hands-on Experience";
+  }[];
 }
 
 export interface AchievementItem {
@@ -32,13 +44,13 @@ export interface AchievementItem {
   organization: string;
   type: string;
   description: string;
-  highlightBadge: string;
+  badge: string;
 }
 
-export interface RoadmapStep {
+export interface LearningArea {
   step: number;
   title: string;
-  statusLabel: string;
+  focusLabel: string;
   description: string;
   topics: string[];
 }
@@ -47,14 +59,7 @@ export interface SocialLinks {
   email: string;
   github: string;
   linkedin: string;
-  portfolio: string;
-}
-
-export interface StatusLegendItem {
-  status: ProjectStatus;
-  label: string;
-  description: string;
-  colorClass: string;
+  voicera: string;
 }
 
 export interface SiteDictionary {
@@ -65,81 +70,81 @@ export interface SiteDictionary {
   };
   nav: {
     home: string;
+    projects: string;
     about: string;
     skills: string;
-    projects: string;
     achievements: string;
-    journey: string;
+    learning: string;
     contact: string;
   };
   hero: {
-    badge: string;
+    eyebrow: string;
     name: string;
-    displayName: string;
-    headline: string;
-    subtitle: string;
-    bio: string;
-    terminalWhoami: string;
-    terminalFocus: string;
-    terminalStatus: string;
+    supportingLine: string;
+    description: string;
+    metadata: string[];
     buttons: {
-      viewProjects: string;
-      exploreJourney: string;
-      github: string;
-      contact: string;
+      exploreProjects: string;
+      githubProfile: string;
+      contactMe: string;
     };
+    focusAreas: {
+      label: string;
+      value: string;
+    }[];
   };
-  about: {
+  projects: {
+    sectionLabel: string;
     sectionTitle: string;
     sectionSubtitle: string;
-    story1: string;
-    story2: string;
-    stats: {
-      collegeLabel: string;
-      collegeValue: string;
-      degreeLabel: string;
-      degreeValue: string;
-      gradLabel: string;
-      gradValue: string;
-      locationLabel: string;
-      locationValue: string;
+    closeDetails: string;
+    modalSections: {
+      overview: string;
+      problem: string;
+      approach: string;
+      verifiedCapabilities: string;
+      currentStatus: string;
+      technologies: string;
     };
-    values: {
+    items: Project[];
+  };
+  about: {
+    sectionLabel: string;
+    sectionTitle: string;
+    sectionSubtitle: string;
+    paragraphs: string[];
+    interestsTitle: string;
+    interests: {
       title: string;
       desc: string;
     }[];
+    cardCaption: {
+      name: string;
+      subtitle: string;
+      location: string;
+    };
   };
   skills: {
+    sectionLabel: string;
     sectionTitle: string;
     sectionSubtitle: string;
-    categories: SkillCategory[];
+    groups: SkillGroup[];
     note: string;
   };
-  projects: {
-    sectionTitle: string;
-    sectionSubtitle: string;
-    legendTitle: string;
-    legend: StatusLegendItem[];
-    viewDetails: string;
-    closeDetails: string;
-    viewCode: string;
-    liveDemo: string;
-    comingSoonTooltip: string;
-    featuresExploredLabel: string;
-    items: Project[];
-  };
   achievements: {
+    sectionLabel: string;
     sectionTitle: string;
     sectionSubtitle: string;
-    noDateNotice: string;
     items: AchievementItem[];
   };
-  exploring: {
+  learning: {
+    sectionLabel: string;
     sectionTitle: string;
     sectionSubtitle: string;
-    steps: RoadmapStep[];
+    items: LearningArea[];
   };
   contact: {
+    sectionLabel: string;
     sectionTitle: string;
     headline: string;
     subtext: string;
@@ -148,21 +153,19 @@ export interface SiteDictionary {
     copied: string;
     channels: {
       name: string;
-      type: "email" | "github" | "linkedin" | "portfolio";
+      type: "email" | "github" | "linkedin";
       label: string;
       description: string;
+      actionText: string;
     }[];
-    honestDisclaimer: string;
   };
   footer: {
-    tagline: string;
     designedBy: string;
     rights: string;
     backToTop: string;
+    integrityNote: string;
   };
   common: {
-    comingSoon: string;
-    statusBadge: Record<ProjectStatus, string>;
     openMenu: string;
     closeMenu: string;
     skipToContent: string;
@@ -173,9 +176,10 @@ export interface SiteData {
   identity: {
     fullName: string;
     displayName: string;
-    roles: string[];
+    githubUsername: string;
     college: string;
     gradYear: string;
+    country: string;
   };
   links: SocialLinks;
   content: SiteDictionary;
