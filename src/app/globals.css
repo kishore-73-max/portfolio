@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #080D18;
+  --bg-alt: #0C1322;
+  --surface: #111B2D;
+  --surface-elevated: #162238;
+  --line: rgba(167, 179, 198, 0.14);
+  --text: #F5F7FC;
+  --muted: #A7B3C6;
+  --blue: #648BFF;
+  --cyan: #42D9C8;
+  --amber: #FFB86B;
+  --coral: #FF806A;
+  --sand: #E2C799;
+  --sage: #8FA998;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-blue: var(--blue);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-coral: var(--coral);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 179, 198, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Subtle editorial grid */
+.editorial-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(167, 179, 198, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 179, 198, 0.03) 1px, transparent 1px);
+}
+
+/* Gentle breathing animation for Vedic Resonance (disabled under reduced motion) */
+@keyframes breatheRing {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+.animate-breathe {
+  animation: breatheRing 6s ease-in-out infinite;
 }
